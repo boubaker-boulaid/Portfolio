@@ -4,13 +4,13 @@ export const site = {
   name: 'Boubaker',
   lastName: 'Boulaid',
   fullName: 'Boubaker Boulaid',
-  role: 'Full-Stack Developer',
+  role: 'Freelance Full-Stack Developer',
   tagline:
-    'Full Stack Web Developer with a passion for turning ideas into real-world, high-performance applications. Focused on clean code, modern architectures, and seamless user experiences. Currently deepening expertise in advanced full-stack development.',
+    'Full stack developer who ships tested code that people use. My internship API runs a distributor’s stock and invoicing in production, and my e-commerce platform has 228 automated tests. I build in English, French and Arabic.',
   email: 'boubakerboulaid205@gmail.com',
   phone: '+212 6 93 30 31 30',
-  location: 'Agadir region, Morocco',
-  availability: 'Open to remote work and relocation',
+  location: 'Agadir, Morocco',
+  availability: 'Available for freelance projects, remote work and relocation',
   cvUrl: '/Boubaker-Boulaid-CV.pdf',
   /*
    * Optional: a form endpoint (e.g. Formspree "https://formspree.io/f/xxxx")
@@ -45,8 +45,8 @@ export const heroStats = [
   { id: 'projects', label: 'Projects', value: '6+', note: 'Completed', icon: 'arrow-up-right' },
   {
     id: 'experience',
-    label: 'Year of Experience',
-    value: '1+',
+    label: 'Years of Coding',
+    value: '2+',
     note: 'Growing Stronger',
     icon: 'rocket',
   },
@@ -55,5 +55,5 @@ export const heroStats = [
 export const impactStats = [
   { id: 'projects', value: '6+', label: 'Projects', icon: 'folder' },
   { id: 'endpoints', value: '47', label: 'API Endpoints Shipped', icon: 'code' },
-  { id: 'experience', value: '1+', label: 'Year Experience', icon: 'clock' },
+  { id: 'experience', value: '2+', label: 'Years of Coding', icon: 'clock' },
 ];
