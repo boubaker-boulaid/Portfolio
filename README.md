@@ -37,7 +37,7 @@ All copy and links live in `src/data` — no component changes needed.
 
 The site has real page URLs: `/` (the one-page home) and `/projects/<slug>` (one detail page per project, e.g. `/projects/lume-parfums`). Routing is a small History-API router in `src/router.js`, with no routing library. Back and Forward restore the scroll position, and nav links on a detail page lead back to the home sections (`/#about`).
 
-**Hosting:** the server must answer every path with `index.html` (an "SPA fallback"), or a direct visit to `/projects/...` returns 404. `npm run dev` and `npm run preview` already do this. On Netlify, add `public/_redirects` with `/*  /index.html  200`. On Vercel, add a rewrite of `/(.*)` to `/index.html`.
+**Hosting:** the server must answer every path with `index.html` (an "SPA fallback"), or a direct visit to `/projects/...` returns 404. `npm run dev` and `npm run preview` already do this. On Netlify, add `public/_redirects` with `/*  /index.html  200`. On Vercel, `vercel.json` already rewrites `/(.*)` to `/index.html`.
 
 To add a project: drop its screenshots in `src/assets/projects/<folder>/`, add their sizes to `sizes` in `projects.js`, and add an entry to `projects`.
 
