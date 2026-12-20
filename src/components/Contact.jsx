@@ -75,7 +75,7 @@ export default function Contact() {
             Send Me a Message
           </h2>
           <p className="section-text contact__text">
-            Have a project, an internship or a job offer? I usually reply within a day.
+            Have a freelance project, a job offer or an internship? I usually reply within a day.
           </p>
           <ul className="contact__details">
             <li>

@@ -40,7 +40,7 @@ export default function ProjectDetail({ project }) {
   const index = projects.indexOf(project);
   const next = projects[(index + 1) % projects.length];
   // Everything that can open in the viewer, in reading order.
-  const images = [project.cover, ...project.gallery, project.mobile];
+  const images = [project.cover, ...project.gallery, project.mobile].filter(Boolean);
   const [viewing, setViewing] = useState(null);
 
   useEffect(() => {
@@ -126,6 +126,12 @@ export default function ProjectDetail({ project }) {
                   <Icon name="lock" />
                   {project.privateNote}
                 </p>
+              )}
+              {project.demo && (
+                <a className="pd-demo" href={project.demo} target="_blank" rel="noreferrer noopener">
+                  Live demo
+                  <Icon name="arrow-up-right" />
+                </a>
               )}
             </div>
           </div>
@@ -223,6 +229,7 @@ export default function ProjectDetail({ project }) {
       </section>
 
       {/* ---------- On phones ---------- */}
+      {project.mobile && (
       <section className="pd-mobile section--cream" aria-labelledby="pd-mobile-title">
         <div className="container">
           <h2 id="pd-mobile-title" className="section-title pd-section-title">
@@ -231,6 +238,7 @@ export default function ProjectDetail({ project }) {
           <Screenshot image={project.mobile} onOpen={() => setViewing(images.length - 1)} />
         </div>
       </section>
+      )}
 
       {/* ---------- Next project ---------- */}
       <nav className="container" aria-label="Next project">

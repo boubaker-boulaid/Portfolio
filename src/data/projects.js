@@ -5,6 +5,7 @@
  *
  * - `featured` cards are always visible on the home page; the rest appear
  *   under "View All Projects".
+ * - `demo` (optional) adds a "Live demo" link next to it.
  * - `repo` is the "Source code" button. Leave it null for private code and
  *   set `privateNote` instead.
  * - Screenshots live in src/assets/projects/<folder>/ and are referenced as
@@ -42,6 +43,8 @@ const sizes = {
   'ecommerce/admin-products': [1280, 800],
   'ecommerce/admin-edit-product': [1280, 800],
   'ecommerce/mobile': [1266, 892],
+  'flowsync/tests': [1366, 768],
+  'flowsync/errors': [1366, 768],
 };
 
 function shot(key, alt, caption = '') {
@@ -62,6 +65,7 @@ export const projects = [
     stack: ['Laravel 13', 'React 19'],
     featured: true,
     repo: 'https://github.com/boubaker-boulaid/perfume-online-shop',
+    demo: 'https://perfume-shop-beta-blond.vercel.app',
     summary:
       'A full-stack online perfume shop for the Moroccan market. Customers browse the catalog, order with cash on delivery and confirm through WhatsApp, while the owner runs orders, products, categories and offers from an admin area.',
     meta: [
@@ -210,7 +214,7 @@ export const projects = [
     ],
     stats: [
       { value: '3', label: 'languages, with RTL' },
-      { value: '88', label: 'feature tests' },
+      { value: '80', label: 'Pest tests' },
       { value: '5/min', label: 'rate-limited login' },
     ],
     overview: [
@@ -255,6 +259,69 @@ export const projects = [
       shot('library/book', 'A book page with its description and overview', 'One book'),
     ],
     mobile: shot('library/mobile', 'The home page, the search page and a book page on a phone'),
+  },
+  {
+    id: 'flowsync',
+    slug: 'flowsync',
+    title: 'Workflow Automation SaaS',
+    name: 'FlowSync',
+    category: 'SaaS · In progress',
+    tone: 'lime',
+    stack: ['Laravel 13', 'React 19'],
+    featured: false,
+    repo: 'https://github.com/boubaker-boulaid/FlowSync',
+    summary:
+      'A multi-tenant SaaS where a business connects its apps and automates repetitive work with a visual workflow builder, in the style of Zapier or n8n. I am building it in public, and the code is open on GitHub.',
+    meta: [
+      { label: 'Type', value: 'Personal project, built in public' },
+      { label: 'Status', value: 'In progress: workspaces, roles and audit log done' },
+      { label: 'Focus', value: 'Data isolation, security and tests' },
+    ],
+    stats: [
+      { value: '121', label: 'Pest tests in CI' },
+      { value: '5', label: 'workspace roles' },
+      { value: '0', label: 'ways to edit the audit log' },
+    ],
+    overview: [
+      'FlowSync lets each company work in its own workspace. Every request is checked against the workspace membership, so one company can never read or change another one’s data.',
+      'The foundations come first: roles, member management, ownership transfer and an audit log that the database itself refuses to update. Next comes the workflow engine, with queued jobs, retries and live progress.',
+    ],
+    features: [
+      {
+        title: 'Workspaces and members',
+        items: [
+          'Workspaces for each company, isolated by membership checks on every request.',
+          'Five roles, with member management and a safe ownership transfer.',
+          'Workspace invitations (in progress).',
+        ],
+      },
+      {
+        title: 'Security and history',
+        items: [
+          'An append-only audit log: a MySQL trigger blocks any change to past events.',
+          'One error format for the whole API, with a clear code and the failing fields.',
+        ],
+      },
+      {
+        title: 'Quality',
+        items: [
+          'GitHub Actions runs 121 Pest tests, Larastan and Pint for the API, plus ESLint and Vitest for the front end, on every pull request.',
+          'The whole stack runs in Docker Compose: PHP, MySQL, Redis and Mailpit.',
+        ],
+      },
+    ],
+    techStack: [
+      { label: 'Frontend', value: 'React 19, TypeScript, Vite, Vitest' },
+      { label: 'Backend', value: 'PHP 8.5, Laravel 13, Sanctum' },
+      { label: 'Data', value: 'MySQL 8, Redis' },
+      { label: 'Quality', value: 'Pest, Larastan, Pint, ESLint, GitHub Actions, Docker Compose' },
+    ],
+    note: 'The screens show code, because the interface isn’t built yet.',
+    cover: shot('flowsync/tests', 'Pest tests for transferring workspace ownership, open in the code editor'),
+    gallery: [
+      shot('flowsync/errors', 'The API error handler that maps each exception to one error format', 'One error format for the whole API'),
+    ],
+    mobile: null,
   },
   {
     id: 'ecommerce',

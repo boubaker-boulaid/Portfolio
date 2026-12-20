@@ -74,7 +74,36 @@
 }
 
 .pd-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.6rem;
   margin-top: 1rem;
+}
+
+/* Secondary link next to "Source code", styled like the hero's "Download CV". */
+.pd-demo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.35rem 0;
+  border-bottom: 1.5px solid var(--c-lavender);
+  font-size: var(--fs-nav);
+  font-weight: 600;
+  transition: color var(--t-fast) var(--ease);
+}
+
+.pd-demo .icon {
+  font-size: 1rem;
+  transition: transform var(--t-fast) var(--ease);
+}
+
+.pd-demo:hover {
+  color: var(--c-lime);
+}
+
+.pd-demo:hover .icon {
+  transform: translate(2px, -2px);
 }
 
 .pd-private {

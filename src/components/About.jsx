@@ -96,10 +96,12 @@ export default function About() {
             </span>
           </h2>
           <p className="about__text">
-            I’m a Full-Stack Developer specialising in <strong>Laravel</strong> and{' '}
-            <strong>React</strong>. During my internship at HOUATNOUR I shipped a 47-endpoint REST
-            API that replaced spreadsheets and paper logs. I hold a Diploma in Digital Development
-            (OFPPT) and speak Arabic, Tamazight, English and French.
+            I’m a Full-Stack Developer working with <strong>Laravel</strong>, <strong>React</strong>{' '}
+            and <strong>TypeScript</strong>. During my internship at HOUATNOUR I shipped a 47-endpoint
+            REST API that replaced spreadsheets and paper logs and now runs in production. I write
+            tests for what I build, and I build sites in English, French and Arabic (right-to-left).
+            I hold a Diploma in Digital Development (OFPPT) and speak Arabic, Tamazight, English and
+            French.
           </p>
           <p className="about__hand">
             Let’s build something amazing!
