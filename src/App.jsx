@@ -10,6 +10,7 @@ import { takePendingScroll, usePath } from './router.js';
 import { ScrollTrigger } from './motion/gsap.js';
 import { jumpTo, scrollToHash, useSmoothScroll } from './motion/useSmoothScroll.js';
 import { useMagnetic } from './motion/useMagnetic.js';
+import { useCursorFx } from './motion/useCursorFx.js';
 
 /** Which page a path shows: '/', '/projects/<slug>', or not found. */
 function route(path) {
@@ -22,6 +23,7 @@ function route(path) {
 export default function App() {
   useSmoothScroll();
   useMagnetic();
+  useCursorFx();
 
   const path = usePath();
   const current = route(path);

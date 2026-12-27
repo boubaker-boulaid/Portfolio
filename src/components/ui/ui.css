@@ -195,3 +195,60 @@
   --my: 0;
   translate: calc(var(--mx) * 1px) calc(var(--my) * 1px);
 }
+
+/* ---------- Cursor effects (useCursorFx) ---------- */
+.cursor-glow,
+.cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 70;
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.cursor-glow {
+  width: 22rem;
+  height: 22rem;
+  margin: -11rem 0 0 -11rem;
+  background: radial-gradient(circle, rgba(223, 255, 0, 0.13), rgba(188, 165, 255, 0.09) 35%, transparent 68%);
+  transition: opacity var(--t-base) var(--ease);
+}
+
+/* White + difference stays visible on both the dark and the cream areas. */
+.cursor-ring {
+  width: 2rem;
+  height: 2rem;
+  margin: -1rem 0 0 -1rem;
+  border: 1.5px solid #fff;
+  mix-blend-mode: difference;
+  transition:
+    opacity var(--t-base) var(--ease),
+    width var(--t-base) var(--ease),
+    height var(--t-base) var(--ease),
+    margin var(--t-base) var(--ease);
+}
+
+.cursor-glow.is-visible,
+.cursor-ring.is-visible {
+  opacity: 1;
+}
+
+.cursor-ring.is-hovering {
+  width: 3rem;
+  height: 3rem;
+  margin: -1.5rem 0 0 -1.5rem;
+}
+
+.burst {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  pointer-events: none;
+}
