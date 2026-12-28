@@ -2,43 +2,35 @@ import { useEffect } from 'react';
 import { gsap, MOTION_OK } from './gsap.js';
 
 const BURST_ON = '.btn, button, .hero__cv, .socials__link';
-const HOVER_ON = 'a, button, input, textarea, select, label';
 const COLORS = ['#dfff00', '#eaff4d', '#bca5ff', '#ffffff'];
 
-/** A soft glow and a ring that trail the mouse, each at its own pace. */
+/** A point that keeps following the mouse, a short step behind it. */
 function follow() {
-  const layers = [
-    { name: 'cursor-glow', duration: 0.7 },
-    { name: 'cursor-ring', duration: 0.22 },
-  ].map(({ name, duration }) => {
-    const el = document.createElement('div');
-    el.className = name;
-    el.setAttribute('aria-hidden', 'true');
-    document.body.append(el);
-    const vars = { duration, ease: 'power3.out' };
-    return { el, x: gsap.quickTo(el, 'x', vars), y: gsap.quickTo(el, 'y', vars) };
-  });
+  const dot = document.createElement('div');
+  dot.className = 'cursor-dot';
+  dot.setAttribute('aria-hidden', 'true');
+  document.body.append(dot);
+  const vars = { duration: 0.35, ease: 'power3.out' };
+  const x = gsap.quickTo(dot, 'x', vars);
+  const y = gsap.quickTo(dot, 'y', vars);
   let visible = false;
 
   const show = (on) => {
     visible = on;
-    layers.forEach(({ el }) => el.classList.toggle('is-visible', on));
+    dot.classList.toggle('is-visible', on);
   };
 
   const onMove = (event) => {
     if (event.pointerType === 'touch') return;
-    layers.forEach(({ el, x, y }) => {
-      // Appear under the cursor instead of flying in from the corner.
-      if (!visible) {
-        x(event.clientX, event.clientX);
-        y(event.clientY, event.clientY);
-      } else {
-        x(event.clientX);
-        y(event.clientY);
-      }
-      el.classList.toggle('is-hovering', Boolean(event.target.closest?.(HOVER_ON)));
-    });
-    if (!visible) show(true);
+    // Appear under the cursor instead of flying in from the corner.
+    if (!visible) {
+      x(event.clientX, event.clientX);
+      y(event.clientY, event.clientY);
+      show(true);
+    } else {
+      x(event.clientX);
+      y(event.clientY);
+    }
   };
   const onLeave = () => show(false);
 
@@ -47,10 +39,8 @@ function follow() {
   return () => {
     document.removeEventListener('pointermove', onMove);
     document.documentElement.removeEventListener('pointerleave', onLeave);
-    layers.forEach(({ el }) => {
-      gsap.killTweensOf(el);
-      el.remove();
-    });
+    gsap.killTweensOf(dot);
+    dot.remove();
   };
 }
 
@@ -184,8 +174,8 @@ function explode() {
 }
 
 /**
- * Cursor effects. Both are skipped for reduced-motion visitors; the trailing
- * glow also needs a mouse or trackpad, while bursts work on touch too.
+ * Cursor effects. Both are skipped for reduced-motion visitors; the following
+ * point also needs a mouse or trackpad, while bursts work on touch too.
  */
 export function useCursorFx() {
   useEffect(() => {
